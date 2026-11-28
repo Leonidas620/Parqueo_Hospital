@@ -1,0 +1,14 @@
+Servicios de Parking del Hospital Provincial
+
+No Servicio: 2
+Chapa: P123456
+Fecha Entrada: 24/11/26
+Hora Entrada: 20:14
+Fecha Salida: 25/11/26
+Hora Salida: 20:11
+
+Tarifa: $100.00
+Importe: $1520.00
+Usted fue atendido por: Pepe
+
+Gracias por contar con nuestros servicios

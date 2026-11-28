@@ -1,0 +1,14 @@
+Servicios de Parking del Hospital Provincial
+
+No Servicio: 4
+Chapa: B857363
+Fecha Entrada: 25/11/26
+Hora Entrada: 20:12
+Fecha Salida: 26/11/26
+Hora Salida: 10:27
+
+Tarifa: $50.00
+Importe: $420.00
+Usted fue atendido por: Mayte
+
+Gracias por contar con nuestros servicios

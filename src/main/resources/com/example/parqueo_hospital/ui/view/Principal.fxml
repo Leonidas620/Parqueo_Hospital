@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane fx:id="raiz" styleClass="app-root" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.parqueo_hospital.ui.controller.ControladorPrincipal">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="shell-header">
+            <padding>
+                <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+            </padding>
+            <MenuButton fx:id="menuButton" text="☰  Menú">
+                <items>
+                    <MenuItem fx:id="miPresentes" onAction="#mostrarPresentes" text="Vehículos presentes" />
+                    <MenuItem fx:id="miServicios" onAction="#mostrarServicios" text="Registro de servicios" />
+                    <MenuItem fx:id="miTurnos" onAction="#mostrarTurnos" text="Registro de turnos" />
+                    <MenuItem fx:id="miVehiculos" onAction="#mostrarVehiculos" text="Registro de vehículos globales" />
+                    <MenuItem fx:id="miAbonos" onAction="#mostrarAbonos" text="Gestión de abonos" />
+                    <MenuItem fx:id="miTarifas" onAction="#mostrarTarifas" text="Gestión de tarifas" />
+                    <MenuItem fx:id="miCapacidad" onAction="#mostrarCapacidad" text="Gestión de capacidad" />
+                    <MenuItem fx:id="miCuentas" onAction="#mostrarCuentas" text="Gestión de cuentas" />
+                    <MenuItem fx:id="miMiCuenta" onAction="#mostrarMiCuenta" text="Mi cuenta" />
+                    <SeparatorMenuItem />
+                    <MenuItem fx:id="miLogout" onAction="#cerrarSesion" text="Cerrar sesión" />
+                </items>
+            </MenuButton>
+            <Label fx:id="lblTitulo" styleClass="screen-title" text="Título" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblUsuario" styleClass="user-label" />
+        </HBox>
+    </top>
+</BorderPane>
