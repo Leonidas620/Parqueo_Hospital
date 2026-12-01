@@ -28,7 +28,9 @@ public class ControladorDialogoSalida extends ControladorDialogo {
     private void confirmar() {
         String chapa = cmbChapa.getValue();
         if (chapa == null) {
-            Dialogos.avisar("Seleccione la chapa del vehículo que sale.");
+            Dialogos.avisar(cmbChapa.getItems().isEmpty()
+                    ? "No hay vehículos en el parqueo."
+                    : "Seleccione la chapa del vehículo que sale.");
             return;
         }
         if (!Dialogos.confirmar("Registrar salida", "¿Registrar la salida del vehículo " + chapa + "?",

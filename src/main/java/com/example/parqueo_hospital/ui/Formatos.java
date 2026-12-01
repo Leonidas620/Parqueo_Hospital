@@ -1,5 +1,6 @@
 package com.example.parqueo_hospital.ui;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -8,6 +9,7 @@ import java.util.Locale;
 public final class Formatos {
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yy");
     private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter FECHA_HORA_CORTA = DateTimeFormatter.ofPattern("dd/MM HH:mm");
 
     private Formatos() { }
 
@@ -25,5 +27,17 @@ public final class Formatos {
 
     public static String dinero(double valor) {
         return String.format(Locale.US, "$%.2f", valor);
+    }
+
+    /** Fecha y hora compactas (dd/MM HH:mm) para espacios reducidos como los nodos del diagrama. */
+    public static String fechaHoraCorta(LocalDateTime valor) {
+        return valor == null ? "" : valor.format(FECHA_HORA_CORTA);
+    }
+
+    /** Duración legible: "45 min", "2 h 25 min", "26 h 05 min". Los valores negativos se muestran como 0. */
+    public static String duracion(Duration valor) {
+        long minutos = valor == null ? 0 : Math.max(0, valor.toMinutes());
+        if (minutos < 60) return minutos + " min";
+        return String.format(Locale.US, "%d h %02d min", minutos / 60, minutos % 60);
     }
 }

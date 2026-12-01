@@ -15,8 +15,8 @@ public class AbonoDAO {
         String patron = "%" + (filtro == null ? "" : filtro.trim().toLowerCase()) + "%";
         List<Abono> filas = new ArrayList<>();
         String sql = "SELECT id, chapa, mes, anio, importe FROM abonos " +
-                "WHERE make_date(anio, mes, 1) >= date_trunc('mes', CURRENT_DATE)::fecha " +
-                "AND (lower(chapa) LIKE ? OR CAST(mes AS texto) LIKE ? OR CAST(anio AS texto) LIKE ?) ORDER BY anio, mes, chapa";
+                "WHERE make_date(anio, mes, 1) >= date_trunc('month', CURRENT_DATE)::date " +
+                "AND (lower(chapa) LIKE ? OR CAST(mes AS text) LIKE ? OR CAST(anio AS text) LIKE ?) ORDER BY anio, mes, chapa";
         try (Connection c = BaseDatos.conectar(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, patron);
             ps.setString(2, patron);

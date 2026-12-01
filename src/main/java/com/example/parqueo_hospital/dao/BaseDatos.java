@@ -14,7 +14,7 @@ public final class BaseDatos {
     public static Connection conectar() throws SQLException {
         String url = System.getenv().getOrDefault("PARKING_DB_URL", URL_POR_DEFECTO);
         String usuario = System.getenv().getOrDefault("PARKING_DB_USER", "postgres");
-        String contrasena = System.getenv().getOrDefault("PARKING_DB_PASSWORD", "postgres");
+        String contrasena = System.getenv().getOrDefault("PARKING_DB_PASSWORD", "7890 ");
         DriverManager.setLoginTimeout(5);
         return DriverManager.getConnection(url, usuario, contrasena);
     }

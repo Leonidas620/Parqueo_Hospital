@@ -82,7 +82,7 @@ public class TurnoDAO {
     public List<Turno> buscarTodos(String filtro) {
         String patron = "%" + (filtro == null ? "" : filtro.trim().toLowerCase()) + "%";
         String sql = "SELECT t.id, t.fecha, t.hora_inicio, t.hora_fin, t.total, c.nombre AS parqueador FROM turnos t "
-                + "JOIN cuentas c ON c.id=t.parqueador_id WHERE CAST(t.fecha AS texto) LIKE ? OR lower(c.nombre) LIKE ? ORDER BY t.id DESC";
+                + "JOIN cuentas c ON c.id=t.parqueador_id WHERE CAST(t.fecha AS text) LIKE ? OR lower(c.nombre) LIKE ? ORDER BY t.id DESC";
         try (Connection c = BaseDatos.conectar(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, patron);
             ps.setString(2, patron);

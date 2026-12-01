@@ -6,8 +6,6 @@ import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-
 /**
  * Un servicio queda sin turno mientras el vehículo está dentro. Al registrar la salida se le asigna
  * el turno de quien cobra, de modo que el importe suma al turno correcto.
@@ -28,18 +26,6 @@ public class ServicioDAO {
             return filas;
         } catch (SQLException e) {
             throw new ExcepcionParqueo("No se pudieron reconstruir los vehículos presentes.", e);
-        }
-    }
-
-    public Optional<RegistroServicioParqueo> activoPorChapa(String chapa) {
-        try (Connection c = BaseDatos.conectar(); PreparedStatement ps = c.prepareStatement(
-                SELECCION_REGISTRO + "WHERE s.hora_salida IS NULL AND s.chapa=?")) {
-            ps.setString(1, chapa.trim().toUpperCase());
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? Optional.of(mapear(rs)) : Optional.empty();
-            }
-        } catch (SQLException e) {
-            throw new ExcepcionParqueo("No se pudo consultar el servicio activo.", e);
         }
     }
 

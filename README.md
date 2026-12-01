@@ -7,7 +7,6 @@ Aplicación de escritorio para administrar entradas y salidas, vehículos presen
 1. Instale Java 17 o posterior y PostgreSQL.
 2. Cree una base de datos llamada `parqueo_hospital` (por ejemplo, con `createdb parqueo_hospital`).
 3. Base de datos **nueva**: ejecute `database/crear_base_datos.sql`. Crea el esquema, las tarifas y la capacidad iniciales y la cuenta de administrador.
-   Base de datos **creada con la versión anterior**: ejecute `database/migracion_turno_de_cobro.sql` (conserva sus datos) en lugar del script anterior.
 4. Configure las variables `PARKING_DB_URL`, `PARKING_DB_USER` y `PARKING_DB_PASSWORD`. Si no se establecen, la aplicación usa `jdbc:postgresql://localhost:5432/parqueo_hospital`, usuario `postgres` y contraseña `postgres`.
 5. Inicie la aplicación desde la raíz del proyecto con `mvnw.cmd javafx:run` en Windows o `./mvnw javafx:run` en Linux/macOS.
 
@@ -38,11 +37,19 @@ com.example.parqueo_hospital
 ├── util         validaciones, hash de contraseñas, archivos de reportes
 └── ui           interfaz JavaFX
     ├── controller   un controlador por vista FXML
-    └── component    DiagramaParqueo (dibuja la lista enlazada)
+    └── component    DiagramaParqueo (dibuja la lista enlazada nodo a nodo)
 src/main/resources/com/example/parqueo_hospital/ui
 ├── view/*.fxml  vistas (editables con Scene Builder)
 └── css/app.css  estilos
 ```
+
+## Pantalla «Vehículos presentes»
+
+El botón segmentado **Ver como: Lista enlazada | Tabla** cambia la vista del área central. Las dos leen la misma lista enlazada y se refrescan juntas tras cada entrada o salida; el buscador por chapa y el botón «+24h» actúan sobre ambas.
+
+- **Lista enlazada:** cada nodo muestra chapa, posición (`#1` = cabeza), tipo, marca, hora de entrada y tiempo estacionado; el compartimento derecho es el puntero (círculo = apunta al siguiente, barra = `null`). La búsqueda resalta en azul los nodos que coinciden y atenúa el resto.
+- **Tabla:** todos los datos del vehículo, con la columna «N.º» que conserva la posición en la lista. Se ordena por cualquier columna (fecha, hora y tiempo se ordenan por su valor real) y la búsqueda filtra las filas.
+- **Botón «Mostrar Vehículos +24h»:** al pulsarlo, los vehículos con 24 h o más se resaltan en naranja (nodo o fila) con la marca «+24 h», y el resumen indica cuántos son; no oculta ningún vehículo. Al pulsarlo de nuevo («Quitar Resaltado +24h») todo vuelve al aspecto normal. Si el turno ya está cuadrado, la pantalla queda en modo consulta y muestra solo los de más de 24 h, resaltados.
 
 ## Pruebas
 

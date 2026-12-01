@@ -251,3 +251,60 @@
 .icon-svg {
     -fx-fill: #333333;
 }
+
+/* ---- Pantalla "Vehículos presentes": selector de vista y filas con +24 h ---- */
+.view-toolbar {
+    -fx-padding: 0 0 4 0;
+}
+
+.toolbar-caption {
+    -fx-text-fill: #5b6877;
+}
+
+.summary-label {
+    -fx-text-fill: #5b6877;
+}
+
+/* Selector segmentado: una vista siempre queda activa. */
+.segment-button {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: #adadad;
+    -fx-border-radius: 0;
+    -fx-padding: 5 16 5 16;
+    -fx-text-fill: #1f1f1f;
+    -fx-cursor: hand;
+}
+
+.segment-button.segment-left {
+    -fx-background-radius: 3 0 0 3;
+    -fx-border-radius: 3 0 0 3;
+}
+
+.segment-button.segment-right {
+    -fx-background-radius: 0 3 3 0;
+    -fx-border-radius: 0 3 3 0;
+    -fx-border-insets: 0 0 0 -1;
+}
+
+.segment-button:hover {
+    -fx-background-color: #eaf3fc;
+}
+
+.segment-button:selected,
+.segment-button:selected:hover {
+    -fx-background-color: #2f6fb0;
+    -fx-border-color: #2f6fb0;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+/* Resaltado de +24 h (botón "Mostrar Vehículos +24h"): fila naranja y "+24 h" en la columna Tiempo. */
+.table-view .table-row-cell:mas-24h {
+    -fx-background-color: #ffe8d1;
+}
+
+.table-view .table-row-cell:mas-24h:selected {
+    -fx-background-color: #cfe4f7;
+}

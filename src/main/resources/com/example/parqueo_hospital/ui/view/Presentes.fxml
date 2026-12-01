@@ -6,14 +6,23 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.parqueo_hospital.ui.controller.ControladorPresentes">
+    <fx:define>
+        <ToggleGroup fx:id="grupoVista" />
+    </fx:define>
     <padding>
         <Insets bottom="12.0" left="14.0" right="14.0" top="4.0" />
     </padding>
@@ -44,16 +53,54 @@
         </VBox>
     </top>
     <center>
-        <StackPane styleClass="content-card">
+        <VBox spacing="8.0" styleClass="content-card">
             <BorderPane.margin>
                 <Insets bottom="10.0" top="8.0" />
             </BorderPane.margin>
-            <ScrollPane fitToWidth="true" styleClass="diagram-scroll">
-                <content>
-                    <DiagramaParqueo fx:id="diagrama" />
-                </content>
-            </ScrollPane>
-        </StackPane>
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="view-toolbar">
+                <Label styleClass="toolbar-caption" text="Ver como:" />
+                <HBox>
+                    <ToggleButton fx:id="tglLista" selected="true" text="Lista enlazada" toggleGroup="$grupoVista"
+                                  styleClass="segment-button, segment-left">
+                        <tooltip>
+                            <Tooltip text="Dibujo de la lista enlazada con sus nodos y flechas" />
+                        </tooltip>
+                    </ToggleButton>
+                    <ToggleButton fx:id="tglTabla" text="Tabla" toggleGroup="$grupoVista"
+                                  styleClass="segment-button, segment-right">
+                        <tooltip>
+                            <Tooltip text="Datos completos de cada vehículo presente, ordenables por columna" />
+                        </tooltip>
+                    </ToggleButton>
+                </HBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblResumen" styleClass="summary-label" />
+            </HBox>
+            <StackPane VBox.vgrow="ALWAYS">
+                <ScrollPane fx:id="panelLista" fitToHeight="true" fitToWidth="true" styleClass="diagram-scroll">
+                    <content>
+                        <DiagramaParqueo fx:id="diagrama" />
+                    </content>
+                </ScrollPane>
+                <TableView fx:id="tabla" managed="false" visible="false">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colPosicion" maxWidth="64.0" minWidth="48.0" prefWidth="48.0" styleClass="right-aligned" text="N.º" />
+                        <TableColumn fx:id="colChapa" minWidth="84.0" prefWidth="84.0" text="Chapa" />
+                        <TableColumn fx:id="colTipo" minWidth="72.0" prefWidth="72.0" text="Tipo" />
+                        <TableColumn fx:id="colMarca" minWidth="96.0" prefWidth="96.0" text="Marca" />
+                        <TableColumn fx:id="colColor" minWidth="68.0" prefWidth="68.0" text="Color" />
+                        <TableColumn fx:id="colPropietario" minWidth="132.0" prefWidth="132.0" text="Propietario" />
+                        <TableColumn fx:id="colTelefono" minWidth="88.0" prefWidth="88.0" text="Teléfono" />
+                        <TableColumn fx:id="colFecha" minWidth="130.0" prefWidth="130.0" text="Fecha Entrada" />
+                        <TableColumn fx:id="colHora" minWidth="126.0" prefWidth="126.0" text="Hora Entrada" />
+                        <TableColumn fx:id="colTiempo" minWidth="160.0" prefWidth="160.0" styleClass="right-aligned" text="Tiempo" />
+                    </columns>
+                </TableView>
+            </StackPane>
+        </VBox>
     </center>
     <bottom>
         <HBox alignment="CENTER_RIGHT" spacing="12.0">

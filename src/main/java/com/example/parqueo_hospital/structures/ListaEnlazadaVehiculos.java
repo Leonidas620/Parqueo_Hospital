@@ -21,7 +21,7 @@ public final class ListaEnlazadaVehiculos {
         NodoVehiculo anterior = null;
         NodoVehiculo actual = cabeza;
         while (actual != null) {
-            if (actual.servicio().vehiculo().chapa().equalsIgnoreCase(chapa.trim())) {
+            if (actual.servicio().vehiculo().chapa().equalsIgnoreCase(chapa)) {
                 if (anterior == null) cabeza = actual.siguiente();
                 else anterior.establecerSiguiente(actual.siguiente());
                 tamanio--;
@@ -36,7 +36,7 @@ public final class ListaEnlazadaVehiculos {
     public RegistroServicioParqueo buscar(String chapa) {
         NodoVehiculo actual = cabeza;
         while (actual != null) {
-            if (actual.servicio().vehiculo().chapa().equalsIgnoreCase(chapa.trim())) {
+            if (actual.servicio().vehiculo().chapa().equalsIgnoreCase(chapa)) {
                 return actual.servicio();
             }
             actual = actual.siguiente();
@@ -66,14 +66,14 @@ public final class ListaEnlazadaVehiculos {
         int coincidencias = 0;
         NodoVehiculo actual = cabeza;
         while (actual != null) {
-            if (!actual.servicio().entradaEn().plusHours(24).isAfter(ahora)) coincidencias++;
+            if (actual.servicio().superaLas24Horas(ahora)) coincidencias++;
             actual = actual.siguiente();
         }
         RegistroServicioParqueo[] seleccionados = new RegistroServicioParqueo[coincidencias];
         int indice = 0;
         actual = cabeza;
         while (actual != null) {
-            if (!actual.servicio().entradaEn().plusHours(24).isAfter(ahora)) {
+            if (actual.servicio().superaLas24Horas(ahora)) {
                 seleccionados[indice++] = actual.servicio();
             }
             actual = actual.siguiente();

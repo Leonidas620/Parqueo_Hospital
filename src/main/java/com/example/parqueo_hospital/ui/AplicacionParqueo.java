@@ -24,13 +24,5 @@ public class AplicacionParqueo extends Application {
         escenario.show();
     }
 
-    public static void main(String[] args) {
-        try {
-            BaseDatos.verificarConexion();
-            launch(args);
-        } catch (ExcepcionParqueo e) {
-            System.err.println(e.getMessage());
-            if (e.getCause() != null) e.getCause().printStackTrace();
-        }
-    }
+
 }
