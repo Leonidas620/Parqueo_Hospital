@@ -1,0 +1,9 @@
+Cuadre del Dia 02/12/26
+
+Cantidad de turnos trabajados: 2
+Parqueadores que trabajaron ese dia:
+Pepe desde 09:42 hasta 09:47
+Pepe desde 10:33 hasta 10:57
+
+Servicios cobrados: 2
+Importe Total del Dia: $200.00
