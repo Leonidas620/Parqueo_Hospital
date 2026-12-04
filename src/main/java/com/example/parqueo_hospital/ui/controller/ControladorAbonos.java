@@ -79,8 +79,6 @@ public class ControladorAbonos {
     }
 
     static String nombreMes(int mes) {
-        String nombre = java.time.Month.of(mes).getDisplayName(java.time.format.TextStyle.FULL,
-                Locale.forLanguageTag("es"));
-        return nombre.substring(0, 1).toUpperCase(Locale.ROOT) + nombre.substring(1);
+        return Formatos.nombreMes(mes);
     }
 }

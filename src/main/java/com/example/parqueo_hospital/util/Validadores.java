@@ -4,7 +4,8 @@ import java.util.regex.Pattern;
 
 public final class Validadores {
     private static final Pattern CHAPA = Pattern.compile("^[PBFW]\\d{6}$");
-    private static final Pattern TELEFONO = Pattern.compile("^[+\\d][\\d\\s()-]{5,19}$");
+    private static final Pattern PROPIETARIO = Pattern.compile("^[\\p{L}]+(?:\\s+[\\p{L}]+)*$");
+    private static final Pattern TELEFONO = Pattern.compile("^\\d{6,20}$");
 
     private Validadores() { }
 
@@ -22,9 +23,19 @@ public final class Validadores {
         return limpio;
     }
 
+    public static String propietario(String valor) {
+        String limpio = requerido(valor, "Propietario").replaceAll("\\s+", " ");
+        if (!PROPIETARIO.matcher(limpio).matches()) {
+            throw new IllegalArgumentException("El nombre del propietario solo puede contener letras y espacios.");
+        }
+        return limpio;
+    }
+
     public static String telefono(String valor) {
         String limpio = requerido(valor, "Teléfono");
-        if (!TELEFONO.matcher(limpio).matches()) throw new IllegalArgumentException("Escriba un número de teléfono válido.");
+        if (!TELEFONO.matcher(limpio).matches()) {
+            throw new IllegalArgumentException("El teléfono solo puede contener dígitos (entre 6 y 20).");
+        }
         return limpio;
     }
 

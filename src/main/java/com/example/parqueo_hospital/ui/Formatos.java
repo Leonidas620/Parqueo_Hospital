@@ -34,6 +34,13 @@ public final class Formatos {
         return valor == null ? "" : valor.format(FECHA_HORA_CORTA);
     }
 
+    /** Nombre del mes en español con mayúscula inicial (por ejemplo, "Marzo"). */
+    public static String nombreMes(int mes) {
+        String nombre = java.time.Month.of(mes).getDisplayName(java.time.format.TextStyle.FULL,
+                Locale.forLanguageTag("es"));
+        return nombre.substring(0, 1).toUpperCase(Locale.ROOT) + nombre.substring(1);
+    }
+
     /** Duración legible: "45 min", "2 h 25 min", "26 h 05 min". Los valores negativos se muestran como 0. */
     public static String duracion(Duration valor) {
         long minutos = valor == null ? 0 : Math.max(0, valor.toMinutes());

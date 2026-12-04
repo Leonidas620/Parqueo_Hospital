@@ -31,7 +31,7 @@ Las tarifas se guardan en la base de datos y se exportan a `tarifas/tarifas.txt`
 ```
 com.example.parqueo_hospital
 ├── model        entidades y reglas de cobro
-├── structures   lista enlazada propia (ListaEnlazadaVehiculos, NodoVehiculo)
+├── structures   lista enlazada y cola ordenada propias (ListaEnlazadaVehiculos, ColaParqueadores)
 ├── dao          acceso a datos con JDBC
 ├── service      ServicioParqueo (reglas de negocio)
 ├── util         validaciones, hash de contraseñas, archivos de reportes
@@ -50,6 +50,10 @@ El botón segmentado **Ver como: Lista enlazada | Tabla** cambia la vista del á
 - **Lista enlazada:** cada nodo muestra chapa, posición (`#1` = cabeza), tipo, marca, hora de entrada y tiempo estacionado; el compartimento derecho es el puntero (círculo = apunta al siguiente, barra = `null`). La búsqueda resalta en azul los nodos que coinciden y atenúa el resto.
 - **Tabla:** todos los datos del vehículo, con la columna «N.º» que conserva la posición en la lista. Se ordena por cualquier columna (fecha, hora y tiempo se ordenan por su valor real) y la búsqueda filtra las filas.
 - **Botón «Mostrar Vehículos +24h»:** al pulsarlo, los vehículos con 24 h o más se resaltan en naranja (nodo o fila) con la marca «+24 h», y el resumen indica cuántos son; no oculta ningún vehículo. Al pulsarlo de nuevo («Quitar Resaltado +24h») todo vuelve al aspecto normal. Si el turno ya está cuadrado, la pantalla queda en modo consulta y muestra solo los de más de 24 h, resaltados.
+
+## Pantalla «Turnos»: mejores parqueadores del mes
+
+El botón **Mejores Parqueadores del Mes** abre un formulario para elegir el mes y el año. Al pulsar **Aceptar** se abre una ventana con los parqueadores que cobraron servicios en ese período, ordenados de mayor a menor cantidad. El ranking se arma con `ColaParqueadores`: cada parqueador se inserta en su posición dentro de una cola enlazada propia, de modo que la cabeza siempre es quien más servicios brindó.
 
 ## Pruebas
 

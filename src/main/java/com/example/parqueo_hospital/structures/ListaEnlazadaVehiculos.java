@@ -34,14 +34,19 @@ public final class ListaEnlazadaVehiculos {
     }
 
     public RegistroServicioParqueo buscar(String chapa) {
-        NodoVehiculo actual = cabeza;
-        while (actual != null) {
-            if (actual.servicio().vehiculo().chapa().equalsIgnoreCase(chapa)) {
-                return actual.servicio();
-            }
-            actual = actual.siguiente();
+        return buscarRecursivo(cabeza, chapa);
+    }
+
+    private RegistroServicioParqueo buscarRecursivo(NodoVehiculo actual, String chapa) {
+        if (actual == null) {
+            return null;
         }
-        return null;
+
+        if (actual.servicio().vehiculo().chapa().equalsIgnoreCase(chapa)) {
+            return actual.servicio();
+        }
+
+        return buscarRecursivo(actual.siguiente(), chapa);
     }
 
     public int contar(TipoVehiculo tipo) {

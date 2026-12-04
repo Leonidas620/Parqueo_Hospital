@@ -31,12 +31,12 @@
         <TextField fx:id="txtMarca" />
     </VBox>
     <VBox spacing="4.0">
-        <Label styleClass="field-label" text="Nombre del propietario" />
-        <TextField fx:id="txtPropietario" />
+        <Label styleClass="field-label" text="Nombre del propietario (solo letras)" />
+        <TextField fx:id="txtPropietario" promptText="Ej. José Pérez" />
     </VBox>
     <VBox spacing="4.0">
-        <Label styleClass="field-label" text="Teléfono (un solo número)" />
-        <TextField fx:id="txtTelefono" />
+        <Label styleClass="field-label" text="Teléfono (solo dígitos)" />
+        <TextField fx:id="txtTelefono" promptText="Ej. 55550001" />
     </VBox>
     <HBox alignment="CENTER" spacing="14.0">
         <VBox.margin>

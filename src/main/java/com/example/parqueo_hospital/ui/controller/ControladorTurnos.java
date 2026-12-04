@@ -54,6 +54,12 @@ public class ControladorTurnos {
         recargar();
     }
 
+    /** Abre el formulario para elegir el mes y el año del ranking de parqueadores. */
+    @FXML
+    private void verMejoresParqueadores() {
+        Dialogos.mostrarFormulario("Mejores Parqueadores del Mes", "DialogoMejoresParqueadores.fxml", () -> { });
+    }
+
     @FXML
     private void cuadrarDia() {
         Dialogos.ejecutar(() -> {

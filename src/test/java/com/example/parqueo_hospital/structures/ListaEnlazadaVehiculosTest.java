@@ -19,9 +19,95 @@ class ListaEnlazadaVehiculosTest {
     void lasOperacionesEnListaVaciaSonSeguras() {
         ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
         assertEquals(0, lista.tamanio());
+        assertNull(lista.cabeza());
         assertNull(lista.buscar("P123456"));
         assertNull(lista.quitar("P123456"));
+        assertEquals(0, lista.contar(TipoVehiculo.AUTO));
+        assertEquals(0, lista.contar(TipoVehiculo.MOTO));
+        assertEquals(0, lista.contar(TipoVehiculo.TRICICLO));
         assertEquals(0, lista.masDe24Horas(LocalDateTime.now()).tamanio());
+    }
+
+    @Test
+    void agregarElPrimerElementoEnUnaListaVaciaLoConvierteEnLaCabeza() {
+        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
+        RegistroServicioParqueo registro = servicio("P123456", TipoVehiculo.AUTO, 1);
+
+        lista.agregarPrimero(registro);
+
+        assertEquals(1, lista.tamanio());
+        assertNotNull(lista.cabeza());
+        assertEquals(registro, lista.cabeza().servicio());
+        assertNull(lista.cabeza().siguiente());
+        assertEquals(registro, lista.buscar("P123456"));
+    }
+
+    @Test
+    void unUnicoElementoEsLaCabezaYNoTieneSiguiente() {
+        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
+        RegistroServicioParqueo registro = servicio("P123456", TipoVehiculo.MOTO, 1);
+        lista.agregarPrimero(registro);
+
+        assertEquals("P123456", lista.cabeza().servicio().vehiculo().chapa());
+        assertNull(lista.cabeza().siguiente());
+        assertEquals(1, lista.contar(TipoVehiculo.MOTO));
+        assertEquals(0, lista.contar(TipoVehiculo.AUTO));
+        assertEquals(0, lista.contar(TipoVehiculo.TRICICLO));
+    }
+
+    @Test
+    void quitarUnaChapaInexistenteNoAlteraLaListaConUnElemento() {
+        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
+        RegistroServicioParqueo registro = servicio("P123456", TipoVehiculo.AUTO, 1);
+        lista.agregarPrimero(registro);
+
+        assertNull(lista.quitar("X000000"));
+
+        assertEquals(1, lista.tamanio());
+        assertEquals(registro, lista.cabeza().servicio());
+        assertNull(lista.cabeza().siguiente());
+    }
+
+    @Test
+    void quitarElUnicoElementoDejaLaListaVaciaYReutilizable() {
+        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
+        lista.agregarPrimero(servicio("P123456", TipoVehiculo.AUTO, 1));
+
+        assertEquals("P123456", lista.quitar("P123456").vehiculo().chapa());
+
+        assertEquals(0, lista.tamanio());
+        assertNull(lista.cabeza());
+        assertNull(lista.buscar("P123456"));
+        assertNull(lista.quitar("P123456"));
+
+        RegistroServicioParqueo nuevo = servicio("B000002", TipoVehiculo.MOTO, 1);
+        lista.agregarPrimero(nuevo);
+        assertEquals(1, lista.tamanio());
+        assertEquals(nuevo, lista.cabeza().servicio());
+    }
+
+    @Test
+    void rechazaDuplicarElUnicoElementoDeLaLista() {
+        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
+        lista.agregarPrimero(servicio("P123456", TipoVehiculo.AUTO, 1));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> lista.agregarPrimero(servicio("p123456", TipoVehiculo.AUTO, 1)));
+
+        assertEquals(1, lista.tamanio());
+        assertNull(lista.cabeza().siguiente());
+    }
+
+    @Test
+    void masDe24HorasConUnUnicoElementoRecienteDevuelveUnaListaVacia() {
+        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
+        lista.agregarPrimero(servicio("P123456", TipoVehiculo.AUTO, 5));
+
+        ListaEnlazadaVehiculos filtrada = lista.masDe24Horas(LocalDateTime.now());
+
+        assertEquals(0, filtrada.tamanio());
+        assertNull(filtrada.cabeza());
+        assertEquals(1, lista.tamanio());
     }
 
     @Test

@@ -54,6 +54,7 @@
             <padding>
                 <Insets top="12.0" />
             </padding>
+            <Button onAction="#verMejoresParqueadores" text="Mejores Parqueadores del Mes" />
             <Button fx:id="btnCuadrarDia" onAction="#cuadrarDia" text="Cuadrar Día" />
         </HBox>
     </bottom>

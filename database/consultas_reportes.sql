@@ -42,7 +42,17 @@ WHERE s.hora_salida IS NOT NULL
 GROUP BY s.hora_salida::date
 ORDER BY fecha DESC;
 
--- 7. Espacios ocupados frente a la capacidad configurada (autos y triciclos comparten espacios).
+-- 7. Servicios cobrados por parqueador en un mes (sustituya el año y el mes; el ranking los ordena de mayor a menor).
+SELECT c.nombre AS parqueador, COUNT(s.id) AS servicios
+FROM servicios s
+JOIN turnos t ON t.id = s.turno_id
+JOIN cuentas c ON c.id = t.parqueador_id
+WHERE s.hora_salida >= make_date(2026, 1, 1)
+  AND s.hora_salida <  make_date(2026, 1, 1) + INTERVAL '1 month'
+GROUP BY c.id, c.nombre
+ORDER BY servicios DESC, c.nombre;
+
+-- 8. Espacios ocupados frente a la capacidad configurada (autos y triciclos comparten espacios).
 SELECT COUNT(*) FILTER (WHERE v.tipo IN ('AUTO', 'TRICICLO')) AS autos_y_triciclos,
        k.capacidad_autos,
        COUNT(*) FILTER (WHERE v.tipo = 'MOTO') AS motos,

@@ -1,6 +1,7 @@
 package com.example.parqueo_hospital.dao;
 
 import com.example.parqueo_hospital.model.ExcepcionParqueo;
+import com.example.parqueo_hospital.model.ParqueadorServicios;
 import com.example.parqueo_hospital.model.Turno;
 import com.example.parqueo_hospital.model.ResumenTurno;
 
@@ -100,6 +101,29 @@ public class TurnoDAO {
             return leerTurnos(ps);
         } catch (SQLException e) {
             throw new ExcepcionParqueo("No se pudieron consultar los turnos del día.", e);
+        }
+    }
+
+    /** Cantidad de servicios cobrados por cada parqueador durante el mes indicado. */
+    public List<ParqueadorServicios> serviciosPorParqueador(int mes, int anio) {
+        LocalDate desde = LocalDate.of(anio, mes, 1);
+        LocalDate hasta = desde.plusMonths(1);
+        String sql = "SELECT c.nombre AS parqueador, COUNT(s.id) AS servicios "
+                + "FROM servicios s JOIN turnos t ON t.id=s.turno_id JOIN cuentas c ON c.id=t.parqueador_id "
+                + "WHERE s.hora_salida >= ? AND s.hora_salida < ? "
+                + "GROUP BY c.id, c.nombre ORDER BY c.nombre";
+        List<ParqueadorServicios> filas = new ArrayList<>();
+        try (Connection c = BaseDatos.conectar(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setTimestamp(1, Timestamp.valueOf(desde.atStartOfDay()));
+            ps.setTimestamp(2, Timestamp.valueOf(hasta.atStartOfDay()));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    filas.add(new ParqueadorServicios(rs.getString("parqueador"), rs.getInt("servicios")));
+                }
+            }
+            return filas;
+        } catch (SQLException e) {
+            throw new ExcepcionParqueo("No se pudieron contar los servicios por parqueador.", e);
         }
     }
 

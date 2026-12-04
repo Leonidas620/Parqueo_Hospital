@@ -2,6 +2,7 @@ package com.example.parqueo_hospital.service;
 
 import com.example.parqueo_hospital.dao.*;
 import com.example.parqueo_hospital.model.*;
+import com.example.parqueo_hospital.structures.ColaParqueadores;
 import com.example.parqueo_hospital.structures.ListaEnlazadaVehiculos;
 import com.example.parqueo_hospital.util.HashContrasenas;
 import com.example.parqueo_hospital.util.EscritorReportes;
@@ -94,7 +95,7 @@ public class ServicioParqueo {
         exigirTurnoAbierto(turno);
         Vehiculo vehiculo = new Vehiculo(Validadores.chapa(chapa), tipo,
                 Validadores.requerido(color, "Color"), Validadores.requerido(marca, "Marca"),
-                Validadores.requerido(propietario, "Propietario"), Validadores.telefono(telefono));
+                Validadores.propietario(propietario), Validadores.telefono(telefono));
         RegistroServicioParqueo registro = serviciosDao.registrarEntrada(vehiculo, LocalDateTime.now());
         listaPresentes.agregarPrimero(registro);
         return registro;
@@ -164,6 +165,20 @@ public class ServicioParqueo {
 
     public boolean estaCerradoHoy() {
         return cuadresDao.estaCerrado(LocalDate.now());
+    }
+
+    /**
+     * Devuelve los parqueadores del mes ordenados de mayor a menor cantidad de servicios.
+     * Cada parqueador que llega de la consulta se inserta en la cola en su posición.
+     */
+    public ColaParqueadores mejoresParqueadores(int mes, int anio) {
+        if (mes < 1 || mes > 12) throw new IllegalArgumentException("El mes debe estar entre 1 y 12.");
+        if (anio < 2000 || anio > 2200) throw new IllegalArgumentException("El año no es válido.");
+        ColaParqueadores ranking = new ColaParqueadores();
+        for (ParqueadorServicios parqueador : turnosDao.serviciosPorParqueador(mes, anio)) {
+            ranking.insertar(parqueador);
+        }
+        return ranking;
     }
 
     // ------------------------------------------------------------------
