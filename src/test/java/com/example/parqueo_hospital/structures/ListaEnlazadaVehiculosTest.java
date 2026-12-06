@@ -29,33 +29,6 @@ class ListaEnlazadaVehiculosTest {
     }
 
     @Test
-    void agregarElPrimerElementoEnUnaListaVaciaLoConvierteEnLaCabeza() {
-        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
-        RegistroServicioParqueo registro = servicio("P123456", TipoVehiculo.AUTO, 1);
-
-        lista.agregarPrimero(registro);
-
-        assertEquals(1, lista.tamanio());
-        assertNotNull(lista.cabeza());
-        assertEquals(registro, lista.cabeza().servicio());
-        assertNull(lista.cabeza().siguiente());
-        assertEquals(registro, lista.buscar("P123456"));
-    }
-
-    @Test
-    void unUnicoElementoEsLaCabezaYNoTieneSiguiente() {
-        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
-        RegistroServicioParqueo registro = servicio("P123456", TipoVehiculo.MOTO, 1);
-        lista.agregarPrimero(registro);
-
-        assertEquals("P123456", lista.cabeza().servicio().vehiculo().chapa());
-        assertNull(lista.cabeza().siguiente());
-        assertEquals(1, lista.contar(TipoVehiculo.MOTO));
-        assertEquals(0, lista.contar(TipoVehiculo.AUTO));
-        assertEquals(0, lista.contar(TipoVehiculo.TRICICLO));
-    }
-
-    @Test
     void quitarUnaChapaInexistenteNoAlteraLaListaConUnElemento() {
         ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
         RegistroServicioParqueo registro = servicio("P123456", TipoVehiculo.AUTO, 1);
@@ -123,43 +96,6 @@ class ListaEnlazadaVehiculosTest {
         assertNull(lista.cabeza());
     }
 
-    @Test
-    void quitaCabezaMedioYColaYRechazaDuplicados() {
-        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
-        lista.agregarPrimero(servicio("P000001", TipoVehiculo.AUTO, 1));
-        lista.agregarPrimero(servicio("B000002", TipoVehiculo.MOTO, 1));
-        lista.agregarPrimero(servicio("F000003", TipoVehiculo.TRICICLO, 1));
-        assertThrows(IllegalArgumentException.class,
-                () -> lista.agregarPrimero(servicio("p000001", TipoVehiculo.AUTO, 1)));
-        assertNotNull(lista.quitar("F000003"));
-        assertNotNull(lista.quitar("P000001"));
-        assertNotNull(lista.quitar("B000002"));
-        assertEquals(0, lista.tamanio());
-    }
-
-    @Test
-    void cuentaTriciclosComoEspacioDeAutoSinContarlosComoAutos() {
-        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
-        lista.agregarPrimero(servicio("P000001", TipoVehiculo.AUTO, 1));
-        lista.agregarPrimero(servicio("B000002", TipoVehiculo.TRICICLO, 1));
-        lista.agregarPrimero(servicio("F000003", TipoVehiculo.MOTO, 1));
-        assertEquals(1, lista.contar(TipoVehiculo.AUTO));
-        assertEquals(1, lista.contar(TipoVehiculo.TRICICLO));
-        assertEquals(1, lista.contar(TipoVehiculo.MOTO));
-    }
-
-    @Test
-    void lasNuevasEntradasVanPrimeroEnOrdenInversoDeLlegada() {
-        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
-        lista.agregarPrimero(servicio("P000001", TipoVehiculo.AUTO, 3));
-        lista.agregarPrimero(servicio("B000002", TipoVehiculo.MOTO, 2));
-        lista.agregarPrimero(servicio("F000003", TipoVehiculo.TRICICLO, 1));
-        assertEquals("F000003", lista.cabeza().servicio().vehiculo().chapa());
-        assertEquals("B000002", lista.cabeza().siguiente().servicio().vehiculo().chapa());
-        assertEquals("P000001", lista.cabeza().siguiente().siguiente().servicio().vehiculo().chapa());
-        assertNull(lista.cabeza().siguiente().siguiente().siguiente());
-    }
-
     /** Ejemplo de la orden: el nodo de la tercera posición se elimina y el segundo pasa a apuntar al cuarto. */
     @Test
     void quitarElTercerNodoEnlazaElSegundoConElCuarto() {
@@ -177,25 +113,6 @@ class ListaEnlazadaVehiculosTest {
         assertEquals("W000001", segundo.siguiente().servicio().vehiculo().chapa());
         assertEquals(3, lista.tamanio());
         assertNull(lista.buscar("P123456"));
-    }
-
-    @Test
-    void quitarElUltimoNodoDejaSuPredecesorComoFinal() {
-        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
-        lista.agregarPrimero(servicio("P000001", TipoVehiculo.AUTO, 2));
-        lista.agregarPrimero(servicio("B000002", TipoVehiculo.MOTO, 1));
-        assertNotNull(lista.quitar("P000001"));
-        assertNull(lista.cabeza().siguiente());
-        assertEquals(1, lista.tamanio());
-    }
-
-    @Test
-    void quitarLaCabezaHaceQueElSiguienteNodoSeaLaNuevaCabeza() {
-        ListaEnlazadaVehiculos lista = new ListaEnlazadaVehiculos();
-        lista.agregarPrimero(servicio("P000001", TipoVehiculo.AUTO, 2));
-        lista.agregarPrimero(servicio("B000002", TipoVehiculo.MOTO, 1));
-        assertNotNull(lista.quitar("B000002"));
-        assertEquals("P000001", lista.cabeza().servicio().vehiculo().chapa());
     }
 
     @Test

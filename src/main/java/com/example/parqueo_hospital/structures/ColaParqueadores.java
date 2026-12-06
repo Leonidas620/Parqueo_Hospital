@@ -5,38 +5,56 @@ import com.example.parqueo_hospital.model.ParqueadorServicios;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Cola de prioridad implementada con nodos propios. Al insertar, cada parqueador queda ubicado
- * según la cantidad de servicios: la cabeza siempre es quien más servicios brindó.
- * Ante cantidades iguales se conserva el orden en que llegaron los elementos.
- */
 public final class ColaParqueadores {
     private NodoParqueador cabeza;
-    private int tamanio;
+    private NodoParqueador cola;
 
     public void insertar(ParqueadorServicios parqueador) {
         if (parqueador == null) throw new IllegalArgumentException("El parqueador no puede ser nulo.");
-        NodoParqueador nuevo = new NodoParqueador(parqueador, null);
-        if (cabeza == null || parqueador.servicios() > cabeza.parqueador().servicios()) {
-            nuevo.establecerSiguiente(cabeza);
+        NodoParqueador nuevo = new NodoParqueador(parqueador, null, null);
+
+        if (estaVacia()) {
             cabeza = nuevo;
-        } else {
-            NodoParqueador anterior = cabeza;
-            while (anterior.siguiente() != null
-                    && anterior.siguiente().parqueador().servicios() >= parqueador.servicios()) {
-                anterior = anterior.siguiente();
-            }
-            nuevo.establecerSiguiente(anterior.siguiente());
-            anterior.establecerSiguiente(nuevo);
+            cola = nuevo;
+            return;
         }
-        tamanio++;
+
+        NodoParqueador siguiente = null;
+        NodoParqueador actual = cola;
+        while (actual != null && actual.parqueador().servicios() < parqueador.servicios()) {
+            siguiente = actual;
+            actual = actual.anterior();
+        }
+
+        nuevo.establecerSiguiente(siguiente);
+        nuevo.establecerAnterior(actual);
+        if (siguiente != null) siguiente.establecerAnterior(nuevo);
+        if (actual != null)    actual.establecerSiguiente(nuevo);
+
+        if (actual == null) {
+            cabeza = nuevo;
+        }
+        if (siguiente == null) {
+            cola = nuevo;
+        }
     }
 
-    /** Copia los parqueadores en el orden de la cola, sin modificarla. */
+    public ParqueadorServicios obtener() {
+        if (estaVacia()) return null;
+        ParqueadorServicios parqueador = cabeza.parqueador();
+        cabeza = cabeza.siguiente();
+        if (cabeza == null) {
+            cola = null;
+        } else {
+            cabeza.establecerAnterior(null);
+        }
+        return parqueador;
+    }
+
     public List<ParqueadorServicios> aLista() {
-        List<ParqueadorServicios> lista = new ArrayList<>(tamanio);
-        for (NodoParqueador actual = cabeza; actual != null; actual = actual.siguiente()) {
-            lista.add(actual.parqueador());
+        List<ParqueadorServicios> lista = new ArrayList<>();
+        while (!estaVacia()) {
+            lista.add(obtener());
         }
         return lista;
     }
@@ -45,11 +63,7 @@ public final class ColaParqueadores {
         return cabeza == null;
     }
 
-    public int tamanio() {
-        return tamanio;
-    }
-
-    public NodoParqueador cabeza() {
+    public NodoParqueador primero() {
         return cabeza;
     }
 }

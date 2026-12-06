@@ -41,11 +41,9 @@ public final class ListaEnlazadaVehiculos {
         if (actual == null) {
             return null;
         }
-
         if (actual.servicio().vehiculo().chapa().equalsIgnoreCase(chapa)) {
             return actual.servicio();
         }
-
         return buscarRecursivo(actual.siguiente(), chapa);
     }
 
@@ -68,24 +66,13 @@ public final class ListaEnlazadaVehiculos {
     }
 
     public ListaEnlazadaVehiculos masDe24Horas(LocalDateTime ahora) {
-        int coincidencias = 0;
         NodoVehiculo actual = cabeza;
-        while (actual != null) {
-            if (actual.servicio().superaLas24Horas(ahora)) coincidencias++;
-            actual = actual.siguiente();
-        }
-        RegistroServicioParqueo[] seleccionados = new RegistroServicioParqueo[coincidencias];
-        int indice = 0;
-        actual = cabeza;
+        ListaEnlazadaVehiculos resultado = new ListaEnlazadaVehiculos();
         while (actual != null) {
             if (actual.servicio().superaLas24Horas(ahora)) {
-                seleccionados[indice++] = actual.servicio();
+                resultado.agregarPrimero(actual.servicio());
             }
             actual = actual.siguiente();
-        }
-        ListaEnlazadaVehiculos resultado = new ListaEnlazadaVehiculos();
-        for (int i = seleccionados.length - 1; i >= 0; i--) {
-            resultado.agregarPrimero(seleccionados[i]);
         }
         return resultado;
     }

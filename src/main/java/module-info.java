@@ -12,4 +12,5 @@ module com.example.parqueo_hospital {
     // El FXMLLoader necesita acceso reflexivo para inyectar los campos @FXML y crear los componentes.
     opens com.example.parqueo_hospital.ui.controller to javafx.fxml;
     opens com.example.parqueo_hospital.ui.component to javafx.fxml;
+    opens com.example.parqueo_hospital.structures to org.junit.platform.commons;
 }
